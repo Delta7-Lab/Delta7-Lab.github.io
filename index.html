@@ -3,17 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7c93e">
 <title>Delta7 LAB, le mie app</title>
 <meta name="description" content="Le app che costruisco per le mie collezioni: libri e musica.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231c1a14'/%3E%3Cpath d='M32 14 52 50H12Z' fill='none' stroke='%23f7c93e' stroke-width='6' stroke-linejoin='round'/%3E%3C/svg%3E">
 <style>
-:root{--ink:#1c1a14;--soft:#5b5749;--giallo:#f7c93e;--fondo:#eff0ec;--carta:#fff}
+:root{--ink:#1c1a14;--giallo:#f7c93e;--petrolio:#0d4447;--petrolio-riga:#14565a;--legno:#43220f;--rosso:#c43a1d;--arancio:#ee7b2c;--chiaro:#fff1cf}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
-body{font-family:"Avenir Next","Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;background:var(--fondo);color:var(--ink);line-height:1.5;font-size:17px}
+body{font-family:"Avenir Next","Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;background:var(--petrolio);color:var(--ink);line-height:1.5;font-size:17px}
 a{color:inherit}
 a:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:8px}
 .wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+.pagina{position:relative;overflow:clip}
+.righe{position:absolute;top:70px;right:0;width:1800px;height:1800px;z-index:1;pointer-events:none;overflow:visible}
+.testa .wrap,main .wrap,footer .wrap{position:relative;z-index:2}
 .salta{position:absolute;left:-999px;top:8px;background:var(--ink);color:#fff;padding:10px 16px;z-index:9}
 .salta:focus{left:12px}
 
@@ -32,19 +36,24 @@ h1{font-size:clamp(2.7rem,8.2vw,6rem);line-height:.98;letter-spacing:-.04em;font
 .icone .icona{margin-bottom:9px;transition:transform .2s}
 .icone a:hover .icona{transform:translateY(-4px)}
 
+.sotto{background:repeating-linear-gradient(135deg,var(--petrolio) 0 26px,var(--petrolio-riga) 26px 32px)}
 main{padding:60px 0 80px}
-h2{font-size:2rem;letter-spacing:-.025em;margin-bottom:22px}
-.app{background:var(--carta);border-radius:22px;overflow:hidden;display:grid;grid-template-columns:1.75fr 1fr;margin-bottom:22px}
+h2{font-size:2rem;letter-spacing:-.025em;margin-bottom:22px;color:var(--giallo)}
+#libreria{--scheda:var(--legno)}
+#musica{--scheda:var(--rosso)}
+.app{background:var(--scheda);color:var(--chiaro);border-radius:22px;overflow:hidden;display:grid;grid-template-columns:1.75fr 1fr;margin-bottom:22px}
 .foto{aspect-ratio:16/9;width:100%;height:100%;object-fit:cover;object-position:top;display:block}
 .testo{padding:32px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
 .testo .icona{width:68px;margin-bottom:18px}
 h3{font-size:1.65rem;line-height:1.12;letter-spacing:-.02em;margin-bottom:10px}
-.nota{color:var(--soft);font-size:.92rem;margin-top:8px}
-.apri{display:inline-block;margin-top:20px;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;padding:11px 24px;border-radius:99px}
-.apri:hover{background:#45402f}
-footer{padding:0 0 44px;color:var(--soft);font-size:.92rem}
+.nota{font-size:.92rem;margin-top:8px}
+.apri{display:inline-block;margin-top:20px;background:var(--giallo);color:var(--ink);text-decoration:none;font-weight:700;padding:11px 24px;border-radius:99px}
+.apri:hover{background:var(--chiaro)}
+.apri:focus-visible{outline-color:var(--chiaro);border-radius:99px}
+footer{padding:0 0 44px;color:var(--chiaro);font-size:.92rem}
 
 @media(max-width:760px){
+  .righe{top:262px;width:720px;height:720px}
   .testa{padding:32px 0 44px}
   .app{grid-template-columns:1fr}
   .foto{height:auto}
@@ -68,13 +77,22 @@ footer{padding:0 0 44px;color:var(--soft);font-size:.92rem}
     <rect x="14" y="70" width="68" height="7" rx="2" fill="#c98444"/>
   </symbol>
   <symbol id="i-dischi" viewBox="0 0 96 96">
-    <rect width="96" height="96" fill="#c43a1d"/>
+    <rect width="96" height="96" fill="#0d4447"/>
     <circle cx="48" cy="48" r="32" fill="#17181a"/>
     <g fill="none" stroke="#4a4c50" stroke-width="1.5"><circle cx="48" cy="48" r="26"/><circle cx="48" cy="48" r="20"/></g>
     <circle cx="48" cy="48" r="12" fill="#f2ad2e"/><circle cx="48" cy="48" r="3" fill="#fff"/>
   </symbol>
 </svg>
 
+<div class="pagina">
+<svg class="righe" viewBox="0 0 1800 1800" aria-hidden="true">
+  <g fill="none" stroke-width="30">
+    <path d="M1900-100-100 1900" stroke="#c43a1d"/>
+    <path d="M1900-40-100 1960" stroke="#ee7b2c"/>
+    <path d="M1900 20-100 2020" stroke="#fff1cf"/>
+    <path d="M1900 80-100 2080" stroke="#0d4447"/>
+  </g>
+</svg>
 <nav class="barra" aria-label="Principale">
   <div class="wrap">
     <a class="marchio" href="#top"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1c1a14"/><path d="M32 14 52 50H12Z" fill="none" stroke="#f7c93e" stroke-width="6" stroke-linejoin="round"/></svg>Delta7 LAB</a>
@@ -93,6 +111,7 @@ footer{padding:0 0 44px;color:var(--soft);font-size:.92rem}
   </div>
 </header>
 
+<div class="sotto">
 <main>
   <div class="wrap">
     <h2 id="app">App</h2>
@@ -123,5 +142,7 @@ footer{padding:0 0 44px;color:var(--soft);font-size:.92rem}
 </main>
 
 <footer><div class="wrap">Delta7 LAB</div></footer>
+</div>
+</div>
 </body>
 </html>
