@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f7c93e">
 <title>Delta7 LAB, le mie app</title>
-<meta name="description" content="Le app che costruisco per le mie collezioni: libri e musica.">
+<meta name="description" content="Le app che costruisco: libri, musica e un cartello digitale per chi accoglie i clienti.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%201024%201024%22%3E%3Crect%20width%3D%221024%22%20height%3D%221024%22%20rx%3D%22235%22%20fill%3D%22%231C1B17%22/%3E%3Cg%20transform%3D%22translate%28178.28%20225.28%29%20scale%289.4007%29%20translate%28-20.5%20-19.5%29%22%3E%3CclipPath%20id%3D%22c%22%3E%3Cpath%20d%3D%22M94.449%20-23.702L4.449%20132.298L200%20200V-60Z%22/%3E%3C/clipPath%3E%3Cpath%20d%3D%22M57%2024L87%2076H27%22%20fill%3D%22none%22%20stroke-width%3D%229%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%20stroke%3D%22%23F7C93E%22%20clip-path%3D%22url%28%23c%29%22/%3E%3Cpath%20d%3D%22M25%2024H57L27%2076%22%20fill%3D%22none%22%20stroke-width%3D%229%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%20stroke%3D%22%23F6E3AE%22/%3E%3C/g%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Delta7 LAB">
 <meta property="og:title" content="Delta7 LAB, le mie app">
-<meta property="og:description" content="Le app che costruisco per le mie collezioni: libri e musica.">
+<meta property="og:description" content="Le app che costruisco: libri, musica e un cartello digitale per chi accoglie i clienti.">
 <meta property="og:url" content="https://delta7-lab.github.io/">
 <meta property="og:image" content="https://delta7-lab.github.io/header.png">
 <style>
@@ -58,12 +58,21 @@ main{padding:60px 0 330px}
 h2{font-size:2rem;letter-spacing:-.025em;margin-bottom:22px;color:var(--giallo)}
 #libreria{--scheda:var(--legno)}
 #musica{--scheda:var(--rosso)}
+#cartello{--scheda:#26312f}
 .app{background:var(--scheda);color:var(--chiaro);border-radius:22px;overflow:hidden;display:grid;grid-template-columns:1.75fr 1fr;margin-bottom:22px}
 .foto{aspect-ratio:16/9;width:100%;height:100%;object-fit:cover;object-position:top;display:block}
 .testo{padding:32px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
 .testo .icona{width:68px;margin-bottom:18px}
 h3{font-size:1.65rem;line-height:1.12;letter-spacing:-.02em;margin-bottom:10px}
 .nota{font-size:.92rem;margin-top:8px}
+.prove{background:#0f1615;padding:28px;display:grid;grid-template-columns:1fr 1fr;gap:22px 20px;align-content:center}
+.prove figure{min-width:0}
+.prove img{display:block;width:100%;height:auto;border-radius:10px}
+.prove figcaption{font-size:.92rem;line-height:1.4;margin-top:9px}
+.passi{padding-left:1.2em;margin-top:12px}
+.passi li{margin-top:5px}
+.guida{display:inline-block;margin-top:10px;padding:8px 0;font-weight:600;text-underline-offset:4px}
+.guida:focus-visible{outline-color:var(--chiaro)}
 .apri{display:inline-block;margin-top:20px;background:var(--giallo);color:var(--ink);text-decoration:none;font-weight:700;padding:11px 24px;border-radius:99px}
 .apri:hover{background:var(--chiaro)}
 .apri:focus-visible{outline-color:var(--chiaro);border-radius:99px}
@@ -82,9 +91,11 @@ footer{padding:0 0 44px;color:var(--chiaro);font-size:.92rem}
   .app{grid-template-columns:1fr}
   .foto{height:auto}
   .testo{padding:24px}
+  .prove{padding:18px;gap:18px 12px}
   .icone{gap:18px;margin-top:36px}
   .icone a{width:88px}
 }
+@media(max-width:480px){.prove{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.icone .icona{transition:none}}
 </style>
 </head>
@@ -106,6 +117,23 @@ footer{padding:0 0 44px;color:var(--chiaro);font-size:.92rem}
     <circle cx="48" cy="48" r="32" fill="#17181a"/>
     <g fill="none" stroke="#4a4c50" stroke-width="1.5"><circle cx="48" cy="48" r="26"/><circle cx="48" cy="48" r="20"/></g>
     <circle cx="48" cy="48" r="12" fill="#f2ad2e"/><circle cx="48" cy="48" r="3" fill="#fff"/>
+  </symbol>
+  <symbol id="i-cartello" viewBox="0 0 512 512">
+<rect width="512" height="512" fill="#a9d6e5"/>
+<rect x="52" y="104" width="408" height="316" rx="16" fill="#7db4c7"/>
+<rect x="52" y="86" width="408" height="316" rx="16" fill="#b8733a"/>
+<path d="M52 386v0a16 16 0 0 0 16 16H444a16 16 0 0 0 16-16V102L426 120V368H86Z" fill="#8d5326"/>
+<rect x="84" y="118" width="344" height="252" rx="4" fill="#26312f"/>
+<path d="M84 118H428V130H96V370H84Z" fill="#192220"/>
+<rect x="34" y="396" width="444" height="26" rx="6" fill="#8d5326"/><rect x="34" y="396" width="444" height="8" rx="4" fill="#c98549"/>
+<g fill="none" stroke="#f6f4ea" stroke-width="15" stroke-linecap="round" stroke-linejoin="round">
+<path d="M128 256C140 200 166 172 176 188C188 210 142 262 156 272C172 282 188 232 202 232C216 232 196 272 210 274C226 276 232 232 246 232C262 232 242 274 258 274C272 274 278 254 292 238"/>
+<path d="M130 318H250" stroke-width="11" opacity=".6"/></g>
+<g transform="translate(292 238) rotate(-48)">
+<path d="M0 0L14-21H168a10 10 0 0 1 10 10V11a10 10 0 0 1-10 10H14Z" fill="#fffdf4"/>
+<path d="M0 0L14 21H168a10 10 0 0 0 10-10V5H4Z" fill="#d9d5c2"/>
+<path d="M88-21H168a10 10 0 0 1 10 10V11a10 10 0 0 1-10 10H88Z" fill="#ffd95e"/>
+<path d="M88 5H178V11a10 10 0 0 1-10 10H88Z" fill="#e0b32f"/></g>
   </symbol>
 </svg>
 
@@ -138,6 +166,7 @@ footer{padding:0 0 44px;color:var(--chiaro);font-size:.92rem}
     <ul class="icone">
       <li><a href="#libreria"><svg class="icona" viewBox="0 0 96 96" aria-hidden="true"><use href="#i-libri"/></svg>My Library</a></li>
       <li><a href="#musica"><svg class="icona" viewBox="0 0 96 96" aria-hidden="true"><use href="#i-dischi"/></svg>My Music Collection</a></li>
+      <li><a href="#cartello"><svg class="icona" viewBox="0 0 96 96" aria-hidden="true"><use href="#i-cartello"/></svg>Cartello per NCC</a></li>
     </ul>
   </div>
   </div>
@@ -171,6 +200,24 @@ footer{padding:0 0 44px;color:var(--chiaro);font-size:.92rem}
         <p>Vinili, CD e cassette in un posto solo, da tenere privati o condividere con chi vuoi.</p>
         <p class="nota">Web, da PC e telefono. Serve un account Google.</p>
         <a class="apri" href="https://my-music-collection-46aa5.web.app" target="_blank" rel="noopener" aria-label="Apri My Music Collection">Apri</a>
+      </div>
+    </article>
+
+    <article class="app" id="cartello">
+      <div class="prove">
+        <figure><img src="cartello/logo.png" width="1000" height="462" loading="lazy" alt="Cartello bianco con il logo di un hotel e il nome Mario Bianchi"><figcaption>Il logo dell’azienda sopra il nome del cliente.</figcaption></figure>
+        <figure><img src="cartello/clienti.png" width="1000" height="462" loading="lazy" alt="Cartello nero con tre nomi, uno per riga"><figcaption>Più clienti insieme, ognuno sulla sua riga.</figcaption></figure>
+        <figure><img src="cartello/evento.png" width="1000" height="462" loading="lazy" alt="Cartello con il titolo di un congresso preso da un PDF"><figcaption>Il PDF di un evento al posto del nome.</figcaption></figure>
+        <figure><img src="cartello/colori.png" width="1000" height="462" loading="lazy" alt="Cartello blu con il nome Famiglia Rossi in giallo"><figcaption>Sfondo e testo nei colori che vuoi.</figcaption></figure>
+      </div>
+      <div class="testo">
+        <svg class="icona" viewBox="0 0 96 96" aria-hidden="true"><use href="#i-cartello"/></svg>
+        <h3>Cartello per NCC</h3>
+        <p>Il telefono diventa il cartello con il nome del cliente, per chi lo aspetta in aeroporto, in stazione o in hotel.</p>
+        <ol class="passi"><li>Scrivi il nome, o più nomi.</li><li>Scegli il colore e, se serve, aggiungi un logo.</li><li>Ruota il telefono: il cartello è a schermo intero.</li></ol>
+        <p class="nota">Web, da telefono e PC. Senza account, e dopo la prima apertura funziona anche senza rete.</p>
+        <a class="apri" href="https://ncc-digitalsign.web.app" target="_blank" rel="noopener" aria-label="Apri Cartello per NCC">Apri</a>
+        <a class="guida" href="cartello/guida-cartello-ncc.pdf" target="_blank" rel="noopener">Guida in PDF, 3 pagine</a>
       </div>
     </article>
   </div>
