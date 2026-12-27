@@ -63,19 +63,17 @@ h2{font-size:2rem;letter-spacing:-.025em;margin-bottom:22px;color:var(--giallo)}
 #libreria{--scheda:var(--legno)}
 #musica{--scheda:var(--rosso)}
 #cartello{--scheda:#26312f}
-.app{background:var(--scheda);color:var(--chiaro);border-radius:22px;overflow:hidden;display:grid;grid-template-columns:1.75fr 1fr;margin-bottom:22px}
+.app{background:var(--scheda);color:var(--chiaro);border-radius:22px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);margin-bottom:22px}
 .foto{aspect-ratio:16/9;width:100%;height:100%;object-fit:cover;object-position:top;display:block}
 .testo{padding:32px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
 .testo .icona{width:68px;margin-bottom:18px}
+@media(min-width:901px){#cartello .testo{padding-block:16px}}
 h3{font-size:1.65rem;line-height:1.12;letter-spacing:-.02em;margin-bottom:10px}
 .nota{font-size:.92rem;margin-top:8px}
-.prove{background:#0f1615;padding:28px;display:grid;grid-template-columns:1fr 1fr;gap:22px 20px;align-content:center}
-.prove figure{min-width:0}
-.prove img{display:block;width:100%;height:auto;border-radius:10px}
-.prove figcaption{font-size:.92rem;line-height:1.4;margin-top:9px}
-.passi{padding-left:1.2em;margin-top:12px}
-.passi li{margin-top:5px}
-.guida{display:inline-block;margin-top:10px;padding:8px 0;font-weight:600;text-underline-offset:4px}
+.prove{aspect-ratio:16/9;width:100%;height:100%;display:grid;grid-template:1fr 1fr/1fr 1fr}
+.prove img{display:block;width:100%;height:100%;min-width:0;min-height:0;object-fit:contain}
+.azioni{display:flex;flex-wrap:wrap;align-items:center;gap:0 20px}
+.guida{display:inline-block;margin-top:20px;padding:10px 0;font-weight:600;text-underline-offset:4px}
 .guida:focus-visible{outline-color:var(--chiaro)}
 .apri{display:inline-block;margin-top:20px;background:var(--giallo);color:var(--ink);text-decoration:none;font-weight:700;padding:11px 24px;border-radius:99px}
 .apri:hover{background:var(--chiaro)}
@@ -98,14 +96,13 @@ footer{padding:0 0 44px;color:var(--chiaro);font-size:.92rem}
   .intro{padding:36px 0 42px}
   .insegna{padding-top:26px}
   .scaffale{margin-top:26px}
-  .app{grid-template-columns:1fr}
+  .app{grid-template-columns:minmax(0,1fr)}
   .foto{height:auto}
   .testo{padding:24px}
-  .prove{padding:18px;gap:18px 12px}
+  .prove{height:auto}
   .icone{gap:18px;margin-top:36px}
   .icone a{width:88px}
 }
-@media(max-width:480px){.prove{grid-template-columns:1fr}}
 @media(max-width:360px){.barra .wrap{gap:0}.barra a,.barra button{padding-inline:8px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.icone .icona{transition:none}}
 </style>
@@ -217,19 +214,18 @@ footer{padding:0 0 44px;color:var(--chiaro);font-size:.92rem}
 
     <article class="app" id="cartello">
       <div class="prove">
-        <figure><img src="cartello/logo.png" width="1000" height="462" loading="lazy" alt="Cartello bianco con il logo di un hotel e il nome Mario Bianchi"><figcaption>Il logo dell’azienda sopra il nome del cliente.</figcaption></figure>
-        <figure><img src="cartello/clienti.png" width="1000" height="462" loading="lazy" alt="Cartello nero con tre nomi, uno per riga"><figcaption>Più clienti insieme, ognuno sulla sua riga.</figcaption></figure>
-        <figure><img src="cartello/evento.png" width="1000" height="462" loading="lazy" alt="Cartello con il titolo di un congresso preso da un PDF"><figcaption>Il PDF di un evento al posto del nome.</figcaption></figure>
-        <figure><img src="cartello/colori.png" width="1000" height="462" loading="lazy" alt="Cartello blu con il nome Famiglia Rossi in giallo"><figcaption>Sfondo e testo nei colori che vuoi.</figcaption></figure>
+        <img src="cartello/logo.png" width="1000" height="462" loading="lazy" alt="Cartello bianco con il logo di un hotel e il nome Mario Bianchi" style="background:#ffffff">
+        <img src="cartello/clienti.png" width="1000" height="462" loading="lazy" alt="Cartello nero con tre nomi, uno per riga" style="background:#000000">
+        <img src="cartello/evento.png" width="1000" height="462" loading="lazy" alt="Cartello con il titolo di un congresso preso da un PDF" style="background:#0f4c5c">
+        <img src="cartello/colori.png" width="1000" height="462" loading="lazy" alt="Cartello blu con il nome Famiglia Rossi in giallo" style="background:#12355b">
       </div>
       <div class="testo">
         <svg class="icona" viewBox="0 0 96 96" aria-hidden="true"><use href="#i-cartello"/></svg>
         <h3>Cartello per NCC</h3>
-        <p>Il telefono diventa il cartello con il nome del cliente, per chi lo aspetta in aeroporto, in stazione o in hotel.</p>
-        <ol class="passi"><li>Scrivi il nome, o più nomi.</li><li>Scegli il colore e, se serve, aggiungi un logo.</li><li>Ruota il telefono: il cartello è a schermo intero.</li></ol>
-        <p class="nota">Web, da telefono e PC. Senza account, e dopo la prima apertura funziona anche senza rete.</p>
-        <a class="apri" href="https://ncc-digitalsign.web.app" target="_blank" rel="noopener" aria-label="Apri Cartello per NCC">Apri</a>
-        <a class="guida" href="cartello/guida-cartello-ncc.pdf" target="_blank" rel="noopener">Guida in PDF, 3 pagine</a>
+        <p>Scrivi il nome del cliente e ruota il telefono: è già un cartello. Con più nomi, logo, PDF e i colori che vuoi.</p>
+        <p class="nota">Web, da telefono e PC. Senza account; dopo la prima apertura, anche senza rete.</p>
+        <div class="azioni"><a class="apri" href="https://ncc-digitalsign.web.app" target="_blank" rel="noopener" aria-label="Apri Cartello per NCC">Apri</a>
+        <a class="guida" href="cartello/guida-cartello-ncc.pdf" target="_blank" rel="noopener">Guida in PDF</a></div>
       </div>
     </article>
   </div>
