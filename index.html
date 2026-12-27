@@ -30,8 +30,12 @@ a:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:8p
 
 .barra{position:sticky;top:0;z-index:5;background:var(--giallo)}
 .barra .wrap{display:flex;align-items:center;gap:8px;min-height:60px}
-.barra a{text-decoration:none;font-weight:600;padding:10px 12px;border-radius:10px}
-.barra a:hover{background:#1c1a1418}
+.barra a,.barra button{text-decoration:none;font-weight:600;padding:10px 12px;border-radius:10px}
+.barra a:hover,.barra button:hover{background:#1c1a1418}
+.barra button,.avviso button{font:inherit;border:0;background:none;color:inherit;cursor:pointer}
+.barra button{font-weight:600}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+button:disabled{opacity:.6;cursor:default}
 .barra .marchio{display:flex;align-items:center;gap:10px;font-weight:800;margin-right:auto;padding-left:0}
 .marchio svg{width:30px;height:30px}
 
@@ -78,6 +82,12 @@ h3{font-size:1.65rem;line-height:1.12;letter-spacing:-.02em;margin-bottom:10px}
 .apri:focus-visible{outline-color:var(--chiaro);border-radius:99px}
 footer{padding:0 0 44px;color:var(--chiaro);font-size:.92rem}
 
+.avviso{position:fixed;z-index:8;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));max-width:460px;margin:auto;display:flex;align-items:center;gap:14px;min-height:64px;padding:10px 12px 10px 20px;background:var(--ink);color:var(--chiaro);border-radius:16px;box-shadow:0 8px 28px #0008}
+.avviso[hidden],.avviso button[hidden]{display:none}
+.avviso span{flex:1;line-height:1.35}
+.avviso button{min-height:44px;padding:0 20px;border-radius:99px;background:var(--giallo);color:var(--ink);font-weight:700}
+.avviso button:focus-visible{outline-color:var(--chiaro)}
+
 @media(min-width:1360px){.basso{left:66%}}
 @media(max-width:900px){
   .righe{top:235px;width:720px;height:720px}
@@ -96,6 +106,7 @@ footer{padding:0 0 44px;color:var(--chiaro);font-size:.92rem}
   .icone a{width:88px}
 }
 @media(max-width:480px){.prove{grid-template-columns:1fr}}
+@media(max-width:360px){.barra .wrap{gap:0}.barra a,.barra button{padding-inline:8px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.icone .icona{transition:none}}
 </style>
 </head>
@@ -143,6 +154,7 @@ footer{padding:0 0 44px;color:var(--chiaro);font-size:.92rem}
     <a class="marchio" href="#top" aria-label="Delta7 LAB, torna in alto"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024"><rect width="1024" height="1024" rx="235" fill="#1C1B17"/><g transform="translate(178.28 225.28) scale(9.4007) translate(-20.5 -19.5)"><clipPath id="cm"><path d="M94.449 -23.702L4.449 132.298L200 200V-60Z"/></clipPath><path d="M57 24L87 76H27" fill="none" stroke-width="9" stroke-linejoin="round" stroke-linecap="round" stroke="#F7C93E" clip-path="url(#cm)"/><path d="M25 24H57L27 76" fill="none" stroke-width="9" stroke-linejoin="round" stroke-linecap="round" stroke="#F6E3AE"/></g></svg></a>
     <a href="#app">App</a>
     <a href="https://github.com/Delta7-Lab" target="_blank" rel="noopener">GitHub</a>
+    <button type="button" id="aggiorna">Aggiorna</button>
   </div>
 </nav>
 
@@ -226,5 +238,51 @@ footer{padding:0 0 44px;color:var(--chiaro);font-size:.92rem}
 <footer><div class="wrap">Delta7 LAB</div></footer>
 </div>
 </div>
+
+<div class="avviso" id="avviso" role="status" hidden><span></span><button type="button" hidden>Aggiorna</button></div>
+<script>
+// Come nelle altre app: "Aggiorna" carica l'ultima versione, e un avviso compare quando ne esce una nuova.
+(() => {
+  const avviso = document.getElementById('avviso'), testo = avviso.firstElementChild, usa = avviso.lastElementChild;
+  const bottone = document.getElementById('aggiorna'), qui = location.pathname;
+  let ultimo = 0, timer;
+  if (new URLSearchParams(location.search).has('agg')) history.replaceState(null, '', qui + location.hash);
+
+  function mostra(msg, conPulsante) {
+    clearTimeout(timer);
+    testo.textContent = msg; usa.hidden = !conPulsante; avviso.hidden = false;
+    if (!conPulsante) timer = setTimeout(() => avviso.hidden = true, 4000);
+  }
+  // Confronta la data della pagina aperta con quella sul server: true, false, oppure null se non c'è rete
+  async function ceNuova() {
+    try {
+      const r = await fetch(qui + '?agg=' + Date.now(), {method: 'HEAD', cache: 'no-store', signal: AbortSignal.timeout(6000)});
+      const online = Date.parse(r.headers.get('last-modified'));
+      return r.ok && online ? online > Date.parse(document.lastModified) : null;
+    } catch (e) { return null; }
+  }
+  async function carica() {
+    usa.disabled = bottone.disabled = true;
+    try { await fetch(qui, {cache: 'reload', signal: AbortSignal.timeout(8000)}); } catch (e) {}
+    location.replace(qui + '?agg=' + Date.now());
+  }
+  async function controlla() {
+    if (document.hidden || Date.now() - ultimo < 6e4) return;
+    ultimo = Date.now();
+    if (await ceNuova()) mostra("C'è una versione nuova della vetrina.", true);
+  }
+  bottone.onclick = async () => {
+    bottone.disabled = true;
+    const nuova = await ceNuova();
+    if (nuova) return carica();
+    bottone.disabled = false;
+    mostra(nuova === null ? 'Non riesco ad aggiornare: controlla la rete.' : "Hai già l'ultima versione.");
+  };
+  usa.onclick = carica;
+  addEventListener('pageshow', controlla);
+  document.addEventListener('visibilitychange', controlla);
+  setInterval(controlla, 6e5);
+})();
+</script>
 </body>
 </html>
