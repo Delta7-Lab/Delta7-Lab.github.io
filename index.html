@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f7c93e">
 <title>Delta7 LAB, le mie app</title>
-<meta name="description" content="Le app che costruisco: libri, musica, bollette e un cartello digitale per chi accoglie i clienti.">
+<meta name="description" content="Le app che costruisco: libri, musica, bollette, PDF senza dati personali e un cartello digitale per chi accoglie i clienti.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%201024%201024%22%3E%3Crect%20width%3D%221024%22%20height%3D%221024%22%20rx%3D%22235%22%20fill%3D%22%231C1B17%22/%3E%3Cg%20transform%3D%22translate%28178.28%20225.28%29%20scale%289.4007%29%20translate%28-20.5%20-19.5%29%22%3E%3CclipPath%20id%3D%22c%22%3E%3Cpath%20d%3D%22M94.449%20-23.702L4.449%20132.298L200%20200V-60Z%22/%3E%3C/clipPath%3E%3Cpath%20d%3D%22M57%2024L87%2076H27%22%20fill%3D%22none%22%20stroke-width%3D%229%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%20stroke%3D%22%23F7C93E%22%20clip-path%3D%22url%28%23c%29%22/%3E%3Cpath%20d%3D%22M25%2024H57L27%2076%22%20fill%3D%22none%22%20stroke-width%3D%229%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%20stroke%3D%22%23F6E3AE%22/%3E%3C/g%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Delta7 LAB">
 <meta property="og:title" content="Delta7 LAB, le mie app">
-<meta property="og:description" content="Le app che costruisco: libri, musica, bollette e un cartello digitale per chi accoglie i clienti.">
+<meta property="og:description" content="Le app che costruisco: libri, musica, bollette, PDF senza dati personali e un cartello digitale per chi accoglie i clienti.">
 <meta property="og:url" content="https://delta7-lab.github.io/">
 <meta property="og:image" content="https://delta7-lab.github.io/header.png">
 <style>
@@ -65,6 +65,7 @@ h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);w
 #musica{--scheda:var(--rosso)}
 #cartello{--scheda:#26312f}
 #bollette{--scheda:#123f5f}
+#blackoutpdf{--scheda:#111413}
 .app{background:var(--scheda);color:var(--chiaro);border-radius:22px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);margin-bottom:22px}
 .foto{aspect-ratio:16/9;width:100%;height:100%;object-fit:cover;object-position:top;display:block}
 .testo{padding:32px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
@@ -110,7 +111,7 @@ footer{padding:0 0 44px;color:var(--chiaro);font-size:.92rem}
   .icone{gap:18px;margin-top:36px}
   .icone a{width:88px}
 }
-@media(max-width:480px){.righe{top:387px}.icone{max-width:230px;margin-inline:auto}}
+@media(max-width:480px){.righe{top:535px}.icone{max-width:230px;margin-inline:auto}}
 @media(max-width:360px){.barra .wrap{gap:0}.barra a,.barra button{padding-inline:8px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.icone .icona{transition:none}}
 </style>
@@ -157,6 +158,9 @@ footer{padding:0 0 44px;color:var(--chiaro);font-size:.92rem}
   <path fill="#ff8f6d" transform="translate(42 252) scale(8.6)" d="M12.6 1.8c.5 4-5.9 6.700-5.900 12.700a5.800 5.800 0 0 0 11.700.2c0-2.500-1.100-4.300-2.300-5.700-.2 1.500-.8 2.500-1.800 3.100.5-4.200-.5-7.900-1.700-10.300z" />
   <path fill="#62b7ee" transform="translate(264 252) scale(8.6)" d="M12 2S5 10 5 15a7 7 0 0 0 14 0c0-5-7-13-7-13z" />
   </symbol>
+  <symbol id="i-blackout" viewBox="0 0 512 512">
+<path fill="#ffd62e" d="M0 0h512v512H0z"/><path fill="#fff" d="M142 92h166l62 62v266H142z"/><path fill="#c3cac7" d="M308 92v62h62z"/><path fill="#111413" d="M176 172h92v20h-92zM94 226h324v72H94z"/><path fill="#d3200f" d="M217.8 348.3V349.5Q217.8 355.3 215.3 360Q212.8 364.7 208.2 367.4Q203.7 370 197.9 370H183V390.1H163V327.9H197.9Q203.7 327.9 208.2 330.5Q212.8 333.2 215.3 337.9Q217.8 342.5 217.8 348.3ZM183 355.5H191.2Q194.4 355.5 196 353.8Q197.6 352.2 197.6 349.4V348.7Q197.6 345.8 196 344.2Q194.4 342.6 191.2 342.6H183ZM287.9 359Q287.9 390.1 255.3 390.1H228.3V327.9H255.3Q287.9 327.9 287.9 359ZM248.3 375.2H254.9Q267.5 375.2 267.5 361.7V356.3Q267.5 342.8 254.9 342.8H248.3ZM298.7 327.9H349V342.8H318.7V353.5H344.7V367.8H318.7V390.1H298.7Z"/>
+  </symbol>
 </svg>
 
 <div class="pagina">
@@ -191,6 +195,7 @@ footer{padding:0 0 44px;color:var(--chiaro);font-size:.92rem}
       <li><a href="#musica"><svg class="icona" viewBox="0 0 96 96" aria-hidden="true"><use href="#i-dischi"/></svg>My Music Collection</a></li>
       <li><a href="#cartello"><svg class="icona" viewBox="0 0 96 96" aria-hidden="true"><use href="#i-cartello"/></svg>Cartello per NCC</a></li>
       <li><a href="#bollette"><svg class="icona" viewBox="0 0 96 96" aria-hidden="true"><use href="#i-bollette"/></svg>Track my Bills</a></li>
+      <li><a href="#blackoutpdf"><svg class="icona" viewBox="0 0 96 96" aria-hidden="true"><use href="#i-blackout"/></svg>BlackoutPDF</a></li>
     </ul>
   </div>
   </div>
@@ -258,6 +263,19 @@ footer{padding:0 0 44px;color:var(--chiaro);font-size:.92rem}
         <p class="nota">Web, in italiano e in inglese, da PC e telefono. Senza account: i dati restano sul tuo dispositivo.</p>
         <p class="nota">Creata in collaborazione con <a href="https://filippoboiani.github.io/" target="_blank" rel="noopener">Filippo</a>.</p>
         <a class="apri" href="https://track-my-energy-bills.web.app" target="_blank" rel="noopener" aria-label="Apri Track my Bills">Apri</a>
+      </div>
+    </article>
+
+    <div class="varco"><svg class="intreccio medio sinistra" viewBox="0 0 2400 2400" aria-hidden="true"><use href="#intreccio"/></svg></div>
+
+    <article class="app" id="blackoutpdf">
+      <img class="foto" src="blackoutpdf/schermata.webp" width="1728" height="972" loading="lazy" alt="Schermata di BlackoutPDF: una bolletta inventata con nome, indirizzo e codici coperti da riquadri neri">
+      <div class="testo">
+        <svg class="icona" viewBox="0 0 96 96" aria-hidden="true"><use href="#i-blackout"/></svg>
+        <h3>BlackoutPDF</h3>
+        <p>Copre per sempre nomi, indirizzi e codici nei tuoi PDF, prima di inviarli. Molti li trova da sola, gli altri li scegli tu.</p>
+        <p class="nota">Web, in italiano e in inglese, da PC e telefono. Senza account: i PDF restano sul tuo dispositivo.</p>
+        <a class="apri" href="https://delta7-lab.github.io/BlackoutPDF/" target="_blank" rel="noopener" aria-label="Apri BlackoutPDF">Apri</a>
       </div>
     </article>
   </div>
