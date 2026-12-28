@@ -59,7 +59,8 @@ h1{font-size:clamp(2.5rem,5vw,4rem);line-height:.98;letter-spacing:-.04em;font-w
 .medio{display:none}
 .sotto{position:relative;overflow:clip;background:repeating-linear-gradient(135deg,var(--petrolio) 0 26px,var(--petrolio-riga) 26px 32px)}
 main{padding:60px 0 330px}
-h2{font-size:2rem;letter-spacing:-.025em;margin-bottom:22px;color:var(--giallo)}
+/* il titolo di sezione resta solo per i lettori di schermo */
+h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 #libreria{--scheda:var(--legno)}
 #musica{--scheda:var(--rosso)}
 #cartello{--scheda:#26312f}
