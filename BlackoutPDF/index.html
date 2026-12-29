@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BlackoutPDF</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://blackout-pdf.web.app/">
+<meta http-equiv="refresh" content="3;url=https://blackout-pdf.web.app/">
+<style>body{font:18px/1.5 system-ui,sans-serif;background:#ffd62e;color:#111413;padding:12vh 24px}a{color:inherit;font-weight:700}</style>
+</head>
+<body>
+<p>BlackoutPDF has moved to <a href="https://blackout-pdf.web.app/">blackout-pdf.web.app</a>.</p>
+<p lang="it">BlackoutPDF si è spostata su <a href="https://blackout-pdf.web.app/">blackout-pdf.web.app</a>.</p>
+<script>
+// Toglie dal dispositivo ciò che la vecchia app aveva salvato qui, senza toccare le altre app, poi va al nuovo indirizzo.
+(async () => {
+  try {
+    for (const k of Object.keys(localStorage)) if (k.startsWith('blackoutpdf-')) localStorage.removeItem(k);
+    for (const k of await caches.keys()) if (/^(blackoutpdf|anonimizza)-/.test(k)) await caches.delete(k);
+    for (const r of await navigator.serviceWorker.getRegistrations()) if (new URL(r.scope).pathname === '/BlackoutPDF/') await r.unregister();
+  } catch (e) {}
+  location.replace('https://blackout-pdf.web.app/');
+})();
+</script>
+</body>
+</html>
