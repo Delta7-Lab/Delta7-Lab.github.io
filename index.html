@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f7c93e">
 <title>Delta7 LAB, le mie app</title>
-<meta name="description" content="Le app che costruisco: libri, musica, bollette, PDF senza dati personali e un cartello digitale per chi accoglie i clienti.">
+<meta name="description" content="Le app che costruisco: libri, musica, bollette, PDF senza dati personali, regali segreti e un cartello digitale per chi accoglie i clienti.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%201024%201024%22%3E%3Crect%20width%3D%221024%22%20height%3D%221024%22%20rx%3D%22235%22%20fill%3D%22%231C1B17%22/%3E%3Cg%20transform%3D%22translate%28178.28%20225.28%29%20scale%289.4007%29%20translate%28-20.5%20-19.5%29%22%3E%3CclipPath%20id%3D%22c%22%3E%3Cpath%20d%3D%22M94.449%20-23.702L4.449%20132.298L200%20200V-60Z%22/%3E%3C/clipPath%3E%3Cpath%20d%3D%22M57%2024L87%2076H27%22%20fill%3D%22none%22%20stroke-width%3D%229%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%20stroke%3D%22%23F7C93E%22%20clip-path%3D%22url%28%23c%29%22/%3E%3Cpath%20d%3D%22M25%2024H57L27%2076%22%20fill%3D%22none%22%20stroke-width%3D%229%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%20stroke%3D%22%23F6E3AE%22/%3E%3C/g%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Delta7 LAB">
 <meta property="og:title" content="Delta7 LAB, le mie app">
-<meta property="og:description" content="Le app che costruisco: libri, musica, bollette, PDF senza dati personali e un cartello digitale per chi accoglie i clienti.">
+<meta property="og:description" content="Le app che costruisco: libri, musica, bollette, PDF senza dati personali, regali segreti e un cartello digitale per chi accoglie i clienti.">
 <meta property="og:url" content="https://delta7-lab.github.io/">
 <meta property="og:image" content="https://delta7-lab.github.io/header.png">
 <style>
@@ -66,6 +66,7 @@ h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);w
 #cartello{--scheda:#26312f}
 #bollette{--scheda:#123f5f}
 #blackoutpdf{--scheda:#111413}
+#secretsanta{--scheda:#17384d}
 .app{background:var(--scheda);color:var(--chiaro);border-radius:22px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);margin-bottom:22px}
 .foto{aspect-ratio:16/9;width:100%;height:100%;object-fit:cover;object-position:top;display:block}
 .testo{padding:32px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
@@ -161,6 +162,9 @@ footer{padding:0 0 44px;color:var(--chiaro);font-size:.92rem}
   <symbol id="i-blackout" viewBox="0 0 512 512">
 <path fill="#ffd62e" d="M0 0h512v512H0z"/><path fill="#fff" d="M142 92h166l62 62v266H142z"/><path fill="#c3cac7" d="M308 92v62h62z"/><path fill="#111413" d="M176 172h92v20h-92zM94 226h324v72H94z"/><path fill="#d3200f" d="M217.8 348.3V349.5Q217.8 355.3 215.3 360Q212.8 364.7 208.2 367.4Q203.7 370 197.9 370H183V390.1H163V327.9H197.9Q203.7 327.9 208.2 330.5Q212.8 333.2 215.3 337.9Q217.8 342.5 217.8 348.3ZM183 355.5H191.2Q194.4 355.5 196 353.8Q197.6 352.2 197.6 349.4V348.7Q197.6 345.8 196 344.2Q194.4 342.6 191.2 342.6H183ZM287.9 359Q287.9 390.1 255.3 390.1H228.3V327.9H255.3Q287.9 327.9 287.9 359ZM248.3 375.2H254.9Q267.5 375.2 267.5 361.7V356.3Q267.5 342.8 254.9 342.8H248.3ZM298.7 327.9H349V342.8H318.7V353.5H344.7V367.8H318.7V390.1H298.7Z"/>
   </symbol>
+  <symbol id="i-santa" viewBox="0 0 512 512">
+<path fill="#14573f" d="M0 0h512v512H0z"/><path fill="#f3c19d" d="M112 226h288l-16 90H128z"/><circle cx="160" cy="296" r="27" fill="#e79a7c"/><circle cx="352" cy="296" r="27" fill="#e79a7c"/><path fill="#fffaf0" d="M112 230c-20 60-16 120 14 162 30 40 80 58 130 72 50-14 100-32 130-72 30-42 34-102 14-162-6 48-24 76-54 84H166c-30-8-48-36-54-84Z"/><path fill="#d9dfe2" d="M112 230c-20 60-16 120 14 162 30 40 80 58 130 72-74-42-120-92-122-164-12-18-19-40-22-70Z"/><path fill="#fff" d="M256 312c-32-26-88-20-122 22 38 22 92 24 122-4 30 28 84 26 122 4-34-42-90-48-122-22Z"/><path d="M228 366q28 22 56 0" fill="none" stroke="#971a17" stroke-width="11" stroke-linecap="round"/><path fill="#c8281f" d="M108 224C112 116 184 48 268 50c78 2 128 66 136 174Z"/><path fill="#971a17" d="M268 50c70-10 132 24 152 104l-38 12c-22-48-62-84-114-116Z"/><circle cx="410" cy="172" r="37" fill="#fff"/><path fill="#d9dfe2" d="M376 187a37 37 0 0 0 70-8 48 48 0 0 1-70 8Z"/><rect x="82" y="196" width="348" height="72" rx="36" fill="#fff"/><path fill="#d9dfe2" d="M84 240a36 36 0 0 0 34 28h276a36 36 0 0 0 34-28 36 36 0 0 1-34 14H118a36 36 0 0 1-34-14Z"/><circle cx="256" cy="290" r="31" fill="#e2885f"/>
+  </symbol>
 </svg>
 
 <div class="pagina">
@@ -196,6 +200,7 @@ footer{padding:0 0 44px;color:var(--chiaro);font-size:.92rem}
       <li><a href="#cartello"><svg class="icona" viewBox="0 0 96 96" aria-hidden="true"><use href="#i-cartello"/></svg>Cartello per NCC</a></li>
       <li><a href="#bollette"><svg class="icona" viewBox="0 0 96 96" aria-hidden="true"><use href="#i-bollette"/></svg>Track my Bills</a></li>
       <li><a href="#blackoutpdf"><svg class="icona" viewBox="0 0 96 96" aria-hidden="true"><use href="#i-blackout"/></svg>BlackoutPDF</a></li>
+      <li><a href="#secretsanta"><svg class="icona" viewBox="0 0 96 96" aria-hidden="true"><use href="#i-santa"/></svg>Secret Santa Generator</a></li>
     </ul>
   </div>
   </div>
@@ -276,6 +281,19 @@ footer{padding:0 0 44px;color:var(--chiaro);font-size:.92rem}
         <p>Copre per sempre nomi, indirizzi e codici nei tuoi PDF, prima di inviarli. Riconosce bollette, fatture, buste paga ed estratti conto, e il resto lo scegli tu.</p>
         <p class="nota">Web, in italiano e in inglese, da PC e telefono. Senza account: i PDF restano sul tuo dispositivo.</p>
         <a class="apri" href="https://blackout-pdf.web.app" target="_blank" rel="noopener" aria-label="Apri BlackoutPDF">Apri</a>
+      </div>
+    </article>
+
+    <div class="varco"><svg class="intreccio medio" viewBox="0 0 2400 2400" aria-hidden="true"><use href="#intreccio"/></svg></div>
+
+    <article class="app" id="secretsanta">
+      <img class="foto" src="secretsanta/schermata.webp" width="1728" height="972" loading="lazy" alt="Schermata di Secret Santa Generator: Babbo Natale su una slitta piena di regali, tirata dalle renne sopra un villaggio innevato">
+      <div class="testo">
+        <svg class="icona" viewBox="0 0 96 96" aria-hidden="true"><use href="#i-santa"/></svg>
+        <h3>Secret Santa Generator</h3>
+        <p class="stato">Work in progress</p>
+        <p>Sorteggia i regali segreti tra amici o colleghi. Scegli quanti ne fa ognuno, poi passa il telefono e ciascuno apre il suo pacchetto.</p>
+        <p class="nota">In arrivo sul web, in italiano e in inglese.</p>
       </div>
     </article>
   </div>
